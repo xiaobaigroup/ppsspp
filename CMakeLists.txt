@@ -105,7 +105,7 @@ if(${CMAKE_SYSTEM_NAME} MATCHES "Android")
 endif()
 
 # We only support Vulkan on Unix, macOS (by MoltenVK), Android and Windows.
-if(ANDROID OR WIN32 OR (UNIX AND NOT ARM_NO_VULKAN))
+if(ANDROID OR WIN32 OR (UNIX AND NOT ARM_NO_VULKAN) OR OHOS)
 	set(VULKAN ON)
 endif()
 
@@ -232,7 +232,7 @@ if(WEBOS)
 	set(USE_SYSTEM_ZSTD OFF)
 endif()
 
-if(UNIX AND NOT (APPLE OR ANDROID) AND VULKAN)
+if(UNIX AND NOT (APPLE OR ANDROID OR OHOS) AND VULKAN)
 	if(USING_X11_VULKAN)
 		message("Using X11 for Vulkan")
 		find_package(X11)
@@ -267,6 +267,10 @@ if(LIBRETRO)
 endif()
 
 if(ANDROID)
+	set(MOBILE_DEVICE ON)
+	set(USING_GLES2 ON)
+endif()
+if(OHOS)
 	set(MOBILE_DEVICE ON)
 	set(USING_GLES2 ON)
 endif()
@@ -306,6 +310,9 @@ if(OPENXR AND NOT ARMV7_DEVICE)
 	set(OPENGL_LIBRARIES GLESv3 EGL)
 elseif(NOT OPENGL_LIBRARIES AND USING_GLES2)
 	set(OPENGL_LIBRARIES GLESv2 EGL)
+endif()
+if(OHOS)
+	set(OPENGL_LIBRARIES GLESv3 EGL )
 endif()
 
 if(NOT OPENGL_LIBRARIES)
@@ -423,7 +430,7 @@ if(NOT MSVC)
 		add_compile_options(-Wno-deprecated-declarations -Wno-missing-braces)
 	endif()
 
-	if(ANDROID)
+	if(ANDROID OR OHOS)
 		add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:-std=c++17>")
 	endif()
 	if(CLANG)
@@ -930,6 +937,7 @@ add_library(Common STATIC
 	Common/Log/LogManager.h
 	Common/LogReporting.cpp
 	Common/LogReporting.h
+	Common/MemArenaOHOS.cpp
 	Common/MemArenaAndroid.cpp
 	Common/MemArenaDarwin.cpp
 	Common/MemArenaPosix.cpp
@@ -1005,6 +1013,8 @@ if(USE_FFMPEG)
 				elseif(X86)
 					set(PLATFORM_ARCH "android/x86")
 				endif()
+			elseif(OHOS)
+				set(PLATFORM_ARCH "../ohos/ffmpeg/arm64")
 			elseif(IOS)
 				if(IOS_PLATFORM STREQUAL "TVOS")
 					set(PLATFORM_ARCH "tvos/arm64")
@@ -1741,6 +1751,8 @@ endif()
 
 if(ANDROID)
 	target_link_libraries(native log EGL OpenSLES)
+elseif(OHOS)
+	target_link_libraries(native EGL OpenSLES)
 elseif(WIN32)
 	target_link_libraries(native ws2_32 winmm)
 elseif(${CMAKE_SYSTEM_NAME} MATCHES "^(DragonFly|FreeBSD|NetBSD)$")
@@ -2120,7 +2132,7 @@ if(WIN32)
 	)
 endif()
 
-if(LINUX OR ANDROID OR MACOSX OR IOS OR BSD)
+if(LINUX OR ANDROID OR OHOS OR MACOSX OR IOS OR BSD)
 	list(APPEND aemu_postoffice
 		ext/aemu_postoffice/client/sock_impl_linux.c
 	)

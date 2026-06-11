@@ -346,7 +346,7 @@ static const char * const so_names[] = {
 	"MoltenVK",
 #else
 	"libvulkan.so",
-#if !defined(__ANDROID__)
+#if !defined(__ANDROID__) && !defined(__OHOS__)
 	"libvulkan.so.1",
 #endif
 #endif
