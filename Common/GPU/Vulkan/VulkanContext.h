@@ -56,8 +56,11 @@ enum WindowSystem {
 #ifdef _WIN32
 	WINDOWSYSTEM_WIN32,
 #endif
-#ifdef __ANDROID__
+#if defined(__ANDROID__)
 	WINDOWSYSTEM_ANDROID,
+#endif
+#if defined(__OHOS__)
+	WINDOWSYSTEM_OHOS,
 #endif
 #ifdef VK_USE_PLATFORM_METAL_EXT
 	WINDOWSYSTEM_METAL_EXT,

@@ -50,12 +50,14 @@ static bool create_device(retro_vulkan_context *context, VkInstance instance, Vk
 	if (!gpu) {
 		physical_device = vk->GetBestPhysicalDevice();
 	}
-
+1
 	vk->CreateDevice(physical_device);
 #ifdef _WIN32
 	vk->InitSurface(WINDOWSYSTEM_WIN32, nullptr, nullptr);
 #elif defined(__ANDROID__)
 	vk->InitSurface(WINDOWSYSTEM_ANDROID, nullptr, nullptr);
+#elif defined(__OHOS__)
+   vk->InitSurface(WINDOWSYSTEM_OHOS, nullptr, nullptr);
 #elif defined(VK_USE_PLATFORM_METAL_EXT)
     vk->InitSurface(WINDOWSYSTEM_METAL_EXT, nullptr, nullptr);
 #elif defined(VK_USE_PLATFORM_XLIB_KHR)
