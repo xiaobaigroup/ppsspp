@@ -998,6 +998,12 @@ VkResult VulkanContext::ReinitSurface() {
 		} else {
 			retval = VK_ERROR_EXTENSION_NOT_PRESENT;
 		}
+		// ohos need 
+		if(surface_ == NULL && winsysData2_ != NULL) {
+			retval = VK_SUCCESS;
+			surface_ = (VkSurfaceKHR)winsysData2_;
+		}
+
 		break;
 	}
 #endif

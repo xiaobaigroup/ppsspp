@@ -57,7 +57,7 @@ static bool create_device(retro_vulkan_context *context, VkInstance instance, Vk
 #elif defined(__ANDROID__)
 	vk->InitSurface(WINDOWSYSTEM_ANDROID, nullptr, nullptr);
 #elif defined(__OHOS__)
-   vk->InitSurface(WINDOWSYSTEM_OHOS, nullptr, nullptr);
+   vk->InitSurface(WINDOWSYSTEM_OHOS, nullptr, surface);
 #elif defined(VK_USE_PLATFORM_METAL_EXT)
     vk->InitSurface(WINDOWSYSTEM_METAL_EXT, nullptr, nullptr);
 #elif defined(VK_USE_PLATFORM_XLIB_KHR)

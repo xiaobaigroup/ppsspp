@@ -139,7 +139,7 @@ static VKAPI_ATTR VkResult VKAPI_CALL vkCreateDevice_libretro(VkPhysicalDevice p
       }
    }
 
-   VkResult res = vkCreateDevice_org(physicalDevice, &newInfo, pAllocator, pDevice);
+   VkResult res = vkCreateDevice_org(physicalDevice, pCreateInfo, pAllocator, pDevice);
 
    // The above code potentially modifies application memory. Restore it to avoid unexpected side effects.
    for (const auto& pair : originalFeaturePointers) {
