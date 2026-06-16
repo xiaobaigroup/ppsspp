@@ -121,7 +121,7 @@ if(CMAKE_CXX_COMPILER MATCHES "webos" OR
 	set(WEBOS ON)
 endif()
 
-list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake/Modules)
+list(APPEND CMAKE_MODULE_PATH ${CMAKE_CURRENT_SOURCE_DIR}/cmake/Modules)
 if(NOT IOS)
 	list(APPEND CMAKE_MODULE_PATH ${CMAKE_SOURCE_DIR}/cmake/sdl)
 endif()
@@ -278,6 +278,9 @@ endif()
 if(ANDROID AND NOT LIBRETRO)
 	set(CoreLibName ppsspp_jni)
 	set(CoreLinkType SHARED)
+elseif(OHOS AND NOT LIBRETRO)
+	set(CoreLibName ppsspp_core)
+	set(CoreLinkType SHARED)
 else()
 	set(CoreLibName Core)
 	set(CoreLinkType STATIC)
@@ -329,7 +332,7 @@ if(USING_EGL)
 	list(APPEND OPENGL_LIBRARIES ${EGL_LIBRARIES})
 endif()
 
-if(NOT LIBRETRO AND NOT IOS AND NOT MACOSX)
+if(NOT LIBRETRO AND NOT IOS AND NOT OHOS AND NOT MACOSX)
 	find_package(SDL2)
 	find_package(SDL2_ttf)
 	find_package(Fontconfig)
@@ -362,7 +365,7 @@ if(APPLE)
 	find_library(QUARTZ_CORE_LIBRARY QuartzCore)
 endif()
 
-include_directories("${CMAKE_SOURCE_DIR}")
+include_directories("${CMAKE_CURRENT_SOURCE_DIR}")
 
 if(ANDROID_LEGACY)
 	add_compile_definitions(ANDROID_LEGACY)
@@ -3104,7 +3107,7 @@ if(TargetBin)
 endif()
 
 # installs
-if(NOT ANDROID)
+if(NOT ANDROID AND NOT OHOS)
 	file(INSTALL ${BigFontAssets} DESTINATION assets)
 	file(INSTALL ${NativeAssets} DESTINATION assets)
 	file(INSTALL ${UIImages} DESTINATION assets/ui_images)
@@ -3264,7 +3267,7 @@ if(MACOSX AND NOT IOS)
 	endif()
 endif()
 
-if(UNIX AND NOT ANDROID AND NOT APPLE)
+if(UNIX AND NOT ANDROID AND NOT OHOS AND NOT APPLE)
 	configure_file(
 		"${CMAKE_SOURCE_DIR}/ppsspp.desktop.in"
 		"${CMAKE_BINARY_DIR}/ppsspp.desktop"

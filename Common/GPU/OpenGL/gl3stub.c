@@ -19,7 +19,7 @@
 #include "Common/GPU/OpenGL/GLCommon.h"
 
 #if defined(USING_GLES2)
-#if !PPSSPP_PLATFORM(IOS) && !PPSSPP_PLATFORM(OHOS)
+#if !PPSSPP_PLATFORM(IOS)
 #include "EGL/egl.h"
 
 GLboolean gl3stubInit() {
@@ -390,7 +390,7 @@ GLboolean gl3stubInit() {
 	return GL_TRUE;
 }
 
-#endif // PPSSPP_PLATFORM(IOS) || PPSSPP_PLATFORM(OHOS)
+#endif // PPSPP_PLATFORM(IOS)
 
 #endif // GLES2
 

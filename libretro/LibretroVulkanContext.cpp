@@ -50,7 +50,6 @@ static bool create_device(retro_vulkan_context *context, VkInstance instance, Vk
 	if (!gpu) {
 		physical_device = vk->GetBestPhysicalDevice();
 	}
-1
 	vk->CreateDevice(physical_device);
 #ifdef _WIN32
 	vk->InitSurface(WINDOWSYSTEM_WIN32, nullptr, nullptr);
